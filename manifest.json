@@ -1,1 +1,10 @@
-{"name":"Universal AI Creator Studio","short_name":"Creator Studio","start_url":"./","display":"standalone","background_color":"#0b1020","theme_color":"#111827"}
+{
+  "name": "Universal AI Creator Studio",
+  "short_name": "Creator Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "description": "A creative workspace for stories, scripts, images and videos.",
+  "icons": []
+}

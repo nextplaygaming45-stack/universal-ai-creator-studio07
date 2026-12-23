@@ -1,1 +1,103 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Universal AI Creator Studio</title></head><body><header><b>✦ Creator Studio</b><span class="avatar">U</span></header><main><section class="hero"><small>YOUR CREATIVE WORKSPACE</small><h1>Create anything<br><em>with AI.</em></h1><p>One simple workspace for images, videos, stories and design.</p><button data-tool="Image Generator">＋ Start creating</button></section><h2>Explore tools</h2><section class="grid"><button data-tool="Image Generator">▧<b>Image Generator</b><small>Ideas into images</small></button><button data-tool="Video Generator">▶<b>Video Generator</b><small>Animate your ideas</small></button><button data-tool="Character Creator">♙<b>Character Creator</b><small>Design characters</small></button><button data-tool="Anime Fight Studio">✦<b>Fight Studio</b><small>Plan action scenes</small></button><button data-tool="Story & Script Writer">▤<b>Story & Script</b><small>Write your next story</small></button><button data-tool="Storyboard Maker">▦<b>Storyboard</b><small>Plan every shot</small></button><button data-tool="Thumbnail Creator">▣<b>Thumbnail Maker</b><small>Design video covers</small></button><button data-tool="Voice Studio">♫<b>Voice Studio</b><small>Voice & sound ideas</small></button></section><section class="desk" id="desk"><small>CREATION DESK</small><h2 id="title">Image Generator</h2><label for="idea">Describe what you want to create</label><textarea id="idea" placeholder="Describe your idea in detail..."></textarea><div class="fields"><label>Style<select id="style"><option>Anime</option><option>Realistic</option><option>3D</option><option>Cinematic</option><option>Illustration</option></select></label><label>Aspect ratio<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></label></div><button id="prepare">Prepare my prompt</button><p id="status">Starter version: prompt preparation is available. AI generation connections come in the next stage.</p><div id="result" hidden><b>Your prepared prompt</b><button id="copy">Copy</button><pre id="output"></pre></div></section><h2>Your creative library</h2><section class="empty">✧<b>Your creative library is ready</b><small>Saved work will appear here in a future update.</small></section></main><nav><a href="#">⌂<small>Home</small></a><a href="#desk">✦<small>Create</small></a><a href="#desk">▤<small>Library</small></a><a href="#desk">⚙<small>Settings</small></a></nav><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Universal AI Creator Studio</title>
+</head>
+<body>
+<header><b>✦ Creator Studio</b><span class="avatar">U</span></header>
+<main>
+  <section class="hero">
+    <small>YOUR CREATIVE WORKSPACE</small>
+    <h1>Create anything<br><em>with AI.</em></h1>
+    <p>One simple workspace for images, videos, stories and design.</p>
+    <button data-tool="Image Generator">＋ Start creating</button>
+  </section>
+
+  <h2>Explore tools</h2>
+  <section class="grid">
+    <button data-tool="Image Generator">▧<b>Image Generator</b><small>Ideas into images</small></button>
+    <button data-tool="Video Generator">▶<b>Video Generator</b><small>Animate your ideas</small></button>
+    <button data-tool="Character Creator">♙<b>Character Creator</b><small>Design characters</small></button>
+    <button data-tool="Anime Fight Studio">✦<b>Fight Studio</b><small>Plan action scenes</small></button>
+    <button data-tool="Story & Script Writer">▤<b>Story & Script</b><small>Write your next story</small></button>
+    <button data-tool="Storyboard Maker">▦<b>Storyboard</b><small>Plan every shot</small></button>
+    <button data-tool="Thumbnail Creator">▣<b>Thumbnail Maker</b><small>Design video covers</small></button>
+    <button data-tool="Voice Studio">♫<b>Voice Studio</b><small>Voice & sound ideas</small></button>
+  </section>
+
+  <section class="desk" id="desk">
+    <small>CREATION DESK</small>
+    <h2 id="title">Image Generator</h2>
+
+    <div id="story-options" hidden>
+      <div class="fields">
+        <label>What should AI create?
+          <select id="story-task">
+            <option value="story">Complete story</option>
+            <option value="youtube">YouTube video script</option>
+            <option value="anime">Anime episode script</option>
+            <option value="dialogue">Character dialogues</option>
+            <option value="continue">Continue my story</option>
+          </select>
+        </label>
+        <label>Output language
+          <select id="story-language">
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+            <option value="Hinglish">Hinglish</option>
+          </select>
+        </label>
+      </div>
+      <label>Story length
+        <select id="story-length">
+          <option value="Short">Short</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Detailed">Detailed</option>
+        </select>
+      </label>
+    </div>
+
+    <label for="idea" id="idea-label">Describe what you want to create</label>
+    <textarea id="idea" placeholder="Describe your idea in detail..."></textarea>
+
+    <div class="fields" id="general-options">
+      <label>Style
+        <select id="style">
+          <option>Anime</option><option>Realistic</option><option>3D</option>
+          <option>Cinematic</option><option>Illustration</option>
+        </select>
+      </label>
+      <label>Aspect ratio
+        <select id="ratio">
+          <option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="prepare">Prepare my prompt</button>
+    <p id="status" aria-live="polite">Choose a tool and describe your idea.</p>
+
+    <div id="result" hidden>
+      <b id="result-heading">Your result</b>
+      <button id="copy" type="button">Copy</button>
+      <pre id="output"></pre>
+    </div>
+  </section>
+
+  <h2>Your creative library</h2>
+  <section class="empty">✧<b>Your creative library is ready</b><small>Saved work will appear here in a future update.</small></section>
+</main>
+<nav>
+  <a href="#">⌂<small>Home</small></a>
+  <a href="#desk">✦<small>Create</small></a>
+  <a href="#desk">▤<small>Library</small></a>
+  <a href="#desk">⚙<small>Settings</small></a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
